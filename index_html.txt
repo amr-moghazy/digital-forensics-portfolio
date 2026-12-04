@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amr Moghazy - Digital Forensics Portfolio</title>
+<style>
+:root{--bg:#0d0e10;--panel:#121316;--ink:#e9e7e2;--dim:#8b8b86;--line:#26282c;--accent:#e2a33c;--ok:#7fb069;--part:#d9a441;--pend:#6f7378}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+header b{color:var(--ink);font-weight:600;letter-spacing:.18em}
+nav a{color:var(--dim);text-decoration:none;margin-left:22px}
+nav a:hover{color:var(--ink)}
+.hero{padding:80px 0 60px;display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:end}
+.kicker{color:var(--accent);margin-bottom:26px}
+h1{font-size:68px;line-height:1;letter-spacing:-.035em;font-weight:500;max-width:760px}
+h1 em{font-style:normal;color:var(--dim)}
+.lede{margin-top:28px;font-size:16px;line-height:1.65;color:#b6b4ae;max-width:540px}
+.rule{height:2px;background:var(--accent);width:60px;margin-top:32px}
+.meta{border:1px solid var(--line);background:var(--panel);padding:20px}
+.meta div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1c1e21;font-size:12px}
+.meta div:last-child{border-bottom:0}
+.meta span:first-child{color:var(--dim)}
+.meta span:last-child{font-family:"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.06em}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:32px 0 16px;border-top:1px solid var(--line);color:var(--dim)}
+table{width:100%;border-collapse:collapse}
+.idx td{padding:24px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.num{width:80px;color:var(--accent);font-family:"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.1em}
+.title{font-size:23px;letter-spacing:-.015em;font-weight:500;line-height:1.25}
+.desc{color:var(--dim);font-size:13.5px;margin-top:7px;line-height:1.55;max-width:620px}
+.pct{width:120px;text-align:right;font-family:"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.08em}
+.pct small{display:block;color:var(--dim);font-size:9px;letter-spacing:.16em;margin-top:5px}
+.act{padding:56px 0 8px;border-top:1px solid var(--line);margin-top:8px}
+.act-top{display:flex;justify-content:space-between;align-items:baseline;gap:32px}
+.act h2{font-size:32px;font-weight:500;letter-spacing:-.02em;line-height:1.25;max-width:780px}
+.act-no{color:var(--accent);font-family:"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.14em}
+.act-w{font-family:"SF Mono",Menlo,monospace;font-size:12px;color:var(--dim);letter-spacing:.08em;white-space:nowrap}
+.block{padding:26px 0;border-bottom:1px solid var(--line)}
+.block:last-child{border-bottom:0}
+.block h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px;font-family:"SF Mono",Menlo,monospace}
+.block p{font-size:14.5px;line-height:1.7;color:#c2c0ba;max-width:840px}
+.block p + p{margin-top:12px}
+ul{list-style:none}
+li{font-size:14.5px;line-height:1.7;color:#c2c0ba;padding-left:18px;position:relative;max-width:840px}
+li:before{content:"\00b7";position:absolute;left:2px;color:var(--accent)}
+dl{display:grid;grid-template-columns:220px 1fr;gap:10px 24px}
+dt{color:var(--dim);font-size:13px}
+dd{font-size:14px;color:#c2c0ba;line-height:1.6}
+.dt-table td,.dt-table th{padding:12px 18px 12px 0;border-bottom:1px solid var(--line);font-size:13.5px;text-align:left;vertical-align:top}
+.dt-table th{color:var(--dim);font-weight:500;font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.dt-table td:first-child{color:#d8d6d0}
+.rub td{padding:11px 18px 11px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:#c2c0ba}
+.rub td.marks{width:70px;font-family:"SF Mono",Menlo,monospace;font-size:12px;color:var(--dim);text-align:right}
+.rub td.stat{width:180px;text-align:right;font-family:"SF Mono",Menlo,monospace;font-size:9.5px;letter-spacing:.1em}
+.rub th{color:var(--dim);font-weight:500;font-family:"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--line);text-align:left}
+.rub th.r{text-align:right}
+.s-covered{color:var(--ok)} .s-part{color:var(--part)} .s-pend{color:var(--pend)}
+.strip{display:flex;gap:44px;padding:34px 0 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);margin-top:8px;flex-wrap:wrap}
+.strip b{color:var(--ink);font-weight:500}
+.tag{display:inline-block;border:1px solid var(--line);padding:5px 10px;margin-right:8px;color:var(--dim);font-family:"SF Mono",Menlo,monospace;font-size:9.5px;letter-spacing:.12em}
+.note{border-left:2px solid var(--accent);padding:14px 0 14px 18px;color:#b6b4ae;font-size:13.5px;line-height:1.65;max-width:800px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:24px 0 8px}
+.tool{border:1px solid var(--line);background:var(--panel);padding:20px;overflow:hidden;min-width:0}
+.tool h4{font-family:"SF Mono",Menlo,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600}
+.tool label{display:block;font-family:"SF Mono",Menlo,monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:10px 0 5px}
+.tool input[type=text],.tool input[type=datetime-local],.tool select{width:100%;background:#0b0c0e;border:1px solid var(--line);color:var(--ink);padding:8px 10px;font-family:"SF Mono",Menlo,monospace;font-size:11.5px;outline:none}
+.tool input:focus,.tool select:focus{border-color:var(--accent)}
+.tool input[type=file]{width:100%;font-size:11px;color:var(--dim);font-family:"SF Mono",Menlo,monospace;padding:6px 0}
+.btn{display:inline-block;background:var(--accent);color:#12100b;border:0;padding:9px 16px;font-family:"SF Mono",Menlo,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-top:14px;font-weight:600}
+.btn:hover{background:#f0b64f}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.out{margin-top:14px;font-family:"SF Mono",Menlo,monospace;font-size:11px;line-height:1.6;color:#9ea2a8;overflow-wrap:break-word;white-space:pre-wrap;border-top:1px solid var(--line);padding-top:12px;min-height:34px}
+.out b{color:var(--accent);font-weight:600}
+.out .k{color:var(--dim)}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+@media(max-width:900px){
+ .wrap{padding:0 22px}.hero{grid-template-columns:1fr;gap:32px}h1{font-size:40px}
+ .act h2{font-size:24px}.act-top{flex-direction:column;gap:10px}
+ dl{grid-template-columns:1fr}.rub td.stat{width:120px}.pct{width:78px}.num{width:44px}
+ .dt-table td,.dt-table th{padding-right:10px;font-size:12.5px}
+}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#0d0f11!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nav,.hero-cta{display:none!important}
+  .act,.lab,.wrap{break-inside:auto}
+  .tool{break-inside:avoid}
+  section{break-inside:avoid}
+  input[type=file]{display:none}
+}
+</style></head><body><div class="wrap">
+
+<header>
+  <div class="mono"><b>Amr Moghazy</b> &nbsp;/&nbsp; Cybersecurity Undergraduate</div>
+  <nav class="mono"><a href="#index">Index</a><a href="#a1">01</a><a href="#a2">02</a><a href="#a3">03</a><a href="#a4">04</a><a href="#lab">Lab</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="mono kicker">Digital Forensics Portfolio</div>
+    <h1>Digital evidence.<br>Defensible <em>conclusions.</em></h1>
+    <p class="lede">Four connected investigations covering workforce competency, laboratory design, incident analysis and media sanitization. Every statement here is labelled as covered, partly covered, or pending evidence.</p>
+    <div class="rule"></div>
+  </div>
+  <aside class="meta">
+    <div><span>Case file</span><span>DF-2026</span></div>
+    <div><span>Activities</span><span>04</span></div>
+    <div><span>Weighting</span><span>100%</span></div>
+    <div><span>Standards</span><span>NIST - NICE</span></div>
+    <div><span>Status</span><span>Open</span></div>
+  </aside>
+</section>
+
+<div class="sec-head" id="index">
+  <div class="mono">Evidence index</div>
+  <div class="mono">04 items</div>
+</div>
+
+<table class="idx">
+  <tr><td class="num">01</td>
+      <td><div class="title">Digital Forensics Workforce - NICE Framework</div>
+          <div class="desc">Roles, competency mapping and a development roadmap derived from the NICE workforce language.</div></td>
+      <td class="pct">20%<small>Weight</small></td></tr>
+  <tr><td class="num">02</td>
+      <td><div class="title">Design and Development of a Digital Forensics Laboratory Instruction</div>
+          <div class="desc">Acquisition with FTK Imager, examination in Autopsy, chain of custody and verification.</div></td>
+      <td class="pct">25%<small>Weight</small></td></tr>
+  <tr><td class="num">03</td>
+      <td><div class="title">Digital Forensic Investigation of Advertisements Displayed in 6th of October District</div>
+          <div class="desc">An evidence-led investigation plan with competing hypotheses and no unverified claims.</div></td>
+      <td class="pct">30%<small>Weight</small></td></tr>
+  <tr><td class="num">04</td>
+      <td><div class="title">Storage Media Sanitization Based on NIST SP 800-88</div>
+          <div class="desc">Risk-based clear, purge and destroy decisions by media type and disposition.</div></td>
+      <td class="pct">25%<small>Weight</small></td></tr>
+</table>
+
+
+<section class="act" id="lab">
+  <div class="act-top">
+    <h2><span class="act-no">LIVE LAB</span><br>Forensic utilities that run in this page</h2>
+    <div class="act-w">CLIENT SIDE ONLY</div>
+  </div>
+
+  <div class="block">
+    <p class="note">Everything below runs in your browser. No file is uploaded, nothing leaves this page, and no result is stored. These are working utilities, not evidence claims.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="tool">
+      <h4>SHA-256 verifier</h4>
+      <input type="file" id="fv">
+      <label>Or hash a text string</label>
+      <input type="text" id="ft" placeholder="type or paste text">
+      <div class="out" id="fo">Choose a file, or type text, to compute a SHA-256 digest.</div>
+    </div>
+
+    <div class="tool">
+      <h4>Chain of custody record</h4>
+      <label>Evidence ID</label><input type="text" id="cEid" placeholder="LAB-01">
+      <label>Description</label><input type="text" id="cDesc" placeholder="Test USB, 16 GB">
+      <label>SHA-256</label><input type="text" id="cHash" placeholder="paste digest">
+      <label>Released by</label><input type="text" id="cFrom" placeholder="examiner">
+      <label>Received by</label><input type="text" id="cTo" placeholder="custodian">
+      <label>Purpose</label><input type="text" id="cPurp" placeholder="acquisition">
+      <label>Date and time</label><input type="datetime-local" id="cWhen">
+      <button class="btn" id="cGen">Generate record</button>
+      <button class="btn ghost" id="cCopy">Copy</button>
+      <div class="out" id="co">Fill the fields to build a transfer record.</div>
+    </div>
+
+    <div class="tool">
+      <h4>NIST SP 800-88 helper</h4>
+      <label>Media type</label>
+      <select id="nMedia">
+        <option value="hdd">HDD</option>
+        <option value="ssd">SSD</option>
+        <option value="flash">USB flash</option>
+      </select>
+      <label>Data sensitivity</label>
+      <select id="nSens">
+        <option value="low">Low</option>
+        <option value="high">High</option>
+      </select>
+      <label>Intended disposition</label>
+      <select id="nDisp">
+        <option value="reuse">Reuse inside the organization</option>
+        <option value="release">Release outside</option>
+        <option value="destroy">Destroy</option>
+      </select>
+      <div class="out" id="no"></div>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="a1">
+  <div class="act-top">
+    <h2><span class="act-no">ACTIVITY 01</span><br>Digital Forensics Workforce - NICE Framework</h2>
+    <div class="act-w">20% OF ASSESSMENT</div>
+  </div>
+
+  <div class="block"><h3>Objective</h3>
+    <p>Connect digital forensics responsibilities to a structured, evidence-based competency development plan using the NICE Workforce Framework.</p>
+  </div>
+
+  <div class="block"><h3>Framework purpose and structure</h3>
+    <p>The NICE Framework provides a common language for cybersecurity work and learning. Work roles describe responsibilities, not job titles. Task statements describe work to be performed, while Knowledge and Skill statements describe what a learner must know and be able to do. Competency areas can group related capabilities.</p>
+    <p class="note">The KST wording used in this coursework is presented as Knowledge, Skills and Tasks. Official NICE materials commonly use TKS.</p>
+  </div>
+
+  <div class="block"><h3>Work role mapping</h3>
+    <table class="dt-table">
+      <tr><th>Work role</th><th>Knowledge</th><th>Skills and tasks</th><th>Evidence output</th></tr>
+      <tr><td>Digital Evidence Analysis</td><td>File systems and metadata</td><td>Examine artifacts; correlate events</td><td>Artifact inventory and timeline</td></tr>
+      <tr><td>Digital Forensics</td><td>Acquisition and integrity</td><td>Preserve and recover digital data</td><td>Imaging log and hash report</td></tr>
+      <tr><td>Cybercrime Investigation</td><td>Legal authority and investigative process</td><td>Evaluate leads and test hypotheses</td><td>Source register and case report</td></tr>
+    </table>
+    <p class="note">Role names are mapped conceptually to NICE component materials. Exact titles, identifiers and TKS statement versions must be confirmed against the current NICE release before submission, because legacy editions may use different labels.</p>
+  </div>
+
+  <div class="block"><h3>Competency gap analysis and entry-level roadmap</h3>
+    <table class="dt-table">
+      <tr><th>Capability</th><th>Current evidence</th><th>Entry-level target</th><th>Development action</th></tr>
+      <tr><td>Acquisition and custody</td><td>Not supplied / unassessed</td><td>Image media without changing the source</td><td>Practice FTK Imager on an authorized test disk</td></tr>
+      <tr><td>File system interpretation</td><td>Not supplied / unassessed</td><td>Explain partitions, allocation and metadata</td><td>Analyze a known NTFS training image in Autopsy</td></tr>
+      <tr><td>Analytical reporting</td><td>Not supplied / unassessed</td><td>Separate observation from inference</td><td>Create an independently reproducible lab report</td></tr>
+      <tr><td>Legal and ethical handling</td><td>Not supplied / unassessed</td><td>Respect scope, privacy and authority</td><td>Study consent, retention and local legal requirements</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>Training and certification recommendations</h3>
+    <p>Start with operating systems, TCP/IP, command-line use, hashing and basic scripting. Progress through official Autopsy training and supervised acquisition exercises. Consider CompTIA Security+ for fundamentals, then a relevant forensic credential such as GCFE when experience and budget justify it. These are recommendations, not qualifications held.</p>
+  </div>
+
+  <div class="block"><h3>Rubric alignment</h3>
+    <table class="rub">
+      <tr><th>Assessment criteria</th><th class="r">Marks</th><th class="r">Status</th></tr>
+      <tr><td>Understanding of NICE Framework</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Accuracy of work role identification</td><td class="marks">20</td><td class="stat s-part">Partly covered</td></tr>
+      <tr><td>KST extraction and classification</td><td class="marks">25</td><td class="stat s-part">Partly covered</td></tr>
+      <tr><td>Competency mapping and analysis</td><td class="marks">20</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Technical report and references</td><td class="marks">10</td><td class="stat s-part">Partly covered</td></tr>
+      <tr><td>Presentation and discussion</td><td class="marks">10</td><td class="stat s-pend">Pending evidence</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="act" id="a2">
+  <div class="act-top">
+    <h2><span class="act-no">ACTIVITY 02</span><br>Design and Development of a Digital Forensics Laboratory Instruction</h2>
+    <div class="act-w">25% OF ASSESSMENT</div>
+  </div>
+
+  <div class="block"><h3>Scenario and objectives</h3>
+    <p>Training scenario only: a supervisor provides an authorized test USB containing known documents, including deleted samples. The task is to determine the file system, identify recoverable files and reconstruct a limited activity sequence. Personal or third-party media is never used without permission.</p>
+  </div>
+
+  <div class="block"><h3>Evidence and scope</h3>
+    <p>Proposed item LAB-01: instructor-approved test media. Record make, model, serial number, capacity, interface, condition and seal number. Scope is offline disk and file system analysis; no live account access and no bypass of encryption is assumed.</p>
+  </div>
+
+  <div class="block"><h3>Hardware, software and laboratory configuration</h3>
+    <table class="dt-table">
+      <tr><th>Layer</th><th>Required setup</th><th>Reason and record</th></tr>
+      <tr><td>Acquisition</td><td>Dedicated workstation; validated hardware write blocker; clean destination disk</td><td>Prevent writes; record blocker validation, serials and free space</td></tr>
+      <tr><td>Software</td><td>FTK Imager, Autopsy and SHA-256 utility</td><td>Record exact versions, installers and configuration</td></tr>
+      <tr><td>Analysis</td><td>Isolated VM or workstation; read-only image access</td><td>Record OS build, timezone, VM resources and ingest modules</td></tr>
+      <tr><td>Storage</td><td>Restricted evidence master, working copy and encrypted backup</td><td>Separate roles, access logs and retention authorization</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>Step-by-step examination procedure</h3>
+    <table class="dt-table">
+      <tr><th>Step</th><th>Procedure</th><th>Required output</th></tr>
+      <tr><td>01 / Prepare</td><td>Confirm consent and scope; photograph item; synchronize workstation time; validate blocker</td><td>Authorization, intake form, configuration record</td></tr>
+      <tr><td>02 / Acquire</td><td>Connect source through blocker; select physical source in FTK; choose E01 or raw; record segment and compression settings</td><td>Acquisition log, source identifiers, errors and start/end times</td></tr>
+      <tr><td>03 / Preserve</td><td>Verify acquisition; retain untouched master; restrict access; create working copy</td><td>Tool verification report and matching copy hash</td></tr>
+      <tr><td>04 / Examine</td><td>Add working image in Autopsy; identify partitions and file systems; enable relevant ingest modules</td><td>Partition map, ingest log and module versions</td></tr>
+      <tr><td>05 / Analyze</td><td>Review allocated and deleted files, signatures, metadata and keyword hits; correlate timestamps in one documented timezone</td><td>Artifact paths, offsets, exported file hashes and annotated timeline</td></tr>
+      <tr><td>06 / Interpret</td><td>Compare recovered artifacts with the seeded dataset; distinguish deletion metadata from actual user intent</td><td>Findings with confidence, alternative explanations and limitations</td></tr>
+      <tr><td>07 / Verify</td><td>Recheck key artifacts with FTK or manual parsing; verify master hash after handling; record reviewer checks</td><td>Reproducibility notes and discrepancy register</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>Troubleshooting and verification</h3>
+    <table class="dt-table">
+      <tr><th>Issue</th><th>Action</th><th>Caution</th></tr>
+      <tr><td>Hash mismatch</td><td>Stop; check filename, copy completeness and hash scope; repeat from trusted master</td><td>Never overwrite the disputed copy or conceal errors</td></tr>
+      <tr><td>Unreadable sectors</td><td>Log read errors and retries; preserve tool report</td><td>Missing sectors constrain conclusions</td></tr>
+      <tr><td>Deleted file not recovered</td><td>Check reuse, fragmentation, TRIM and ingest settings</td><td>Absence of recovery does not prove absence of the file</td></tr>
+      <tr><td>Timezone mismatch</td><td>Record source and display timezones; normalize with original values retained</td><td>Metadata time is not automatically an action by a named person</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>Rubric alignment</h3>
+    <table class="rub">
+      <tr><th>Assessment criteria</th><th class="r">Marks</th><th class="r">Status</th></tr>
+      <tr><td>Laboratory scenario and objective</td><td class="marks">10</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Selection of tools and resources</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Laboratory environment design</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Technical procedure development</td><td class="marks">25</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Practical implementation</td><td class="marks">15</td><td class="stat s-pend">Pending evidence</td></tr>
+      <tr><td>Verification and troubleshooting</td><td class="marks">10</td><td class="stat s-part">Partly covered</td></tr>
+      <tr><td>Documentation and presentation</td><td class="marks">10</td><td class="stat s-part">Partly covered</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="act" id="a3">
+  <div class="act-top">
+    <h2><span class="act-no">ACTIVITY 03</span><br>Digital Forensic Investigation of Advertisements Displayed in 6th of October District</h2>
+    <div class="act-w">30% OF ASSESSMENT</div>
+  </div>
+
+  <div class="block"><h3>Executive summary and incident background</h3>
+    <p>This section defines an investigation method, not a completed incident finding. The incident's precise identity, affected operator, location, date, displayed content and cause remain unverified. No attribution or confirmed attack method is asserted. Working classification: suspected unauthorized advertisement or display content change, subject to verification.</p>
+  </div>
+
+  <div class="block"><h3>Reliable source register</h3>
+    <table class="dt-table">
+      <tr><th>Source</th><th>Required record</th><th>Reliability and verification</th><th>Status</th></tr>
+      <tr><td>SRC-01 / primary</td><td>Operator statement, original URL, publication date, archived copy</td><td>Confirm domain, author and provenance</td><td>Not supplied</td></tr>
+      <tr><td>SRC-02 / primary</td><td>Official authority or incident response statement</td><td>Confirm authenticity and scope; avoid paraphrase drift</td><td>Not supplied</td></tr>
+      <tr><td>SRC-03 / third-party</td><td>Original news report or witness media</td><td>Distinguish eyewitness account from repost; corroborate independently</td><td>Not supplied</td></tr>
+      <tr><td>SRC-04 / technical</td><td>Controller, CMS, identity and network logs</td><td>Obtain lawfully; preserve native format and integrity</td><td>Unavailable</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>Information gathering</h3>
+    <p>First identify the original report and the responsible operator. Record URL, author, publication and access times, exact quotations and archive location. Seek independent corroboration and assess whether media is original, edited or recycled. Social posts are treated as leads, not proof. No live system is accessed without explicit authorization.</p>
+  </div>
+
+  <div class="block"><h3>Digital evidence identification and preservation plan</h3>
+    <table class="dt-table">
+      <tr><th>Candidate evidence</th><th>Question answered</th><th>Acquisition and integrity</th><th>Limitation</th></tr>
+      <tr><td>Display controller and storage</td><td>What content or configuration was deployed?</td><td>Authorized image; write protection; SHA-256 and sealed master</td><td>Not acquired</td></tr>
+      <tr><td>CMS audit and identity logs</td><td>Who authenticated or published?</td><td>Native export with timezone, retention and export method</td><td>Not supplied; identity may be misused</td></tr>
+      <tr><td>Firewall, VPN and remote access logs</td><td>Which connections reached management?</td><td>Preserve raw logs; time offsets; restricted copies</td><td>Retention may have expired</td></tr>
+      <tr><td>Original photo, video and schedule</td><td>What was visible, where and when?</td><td>Original file plus metadata; hash and contextual interview</td><td>Visual content alone cannot prove compromise</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>Chain of custody</h3>
+    <ul>
+      <li>Identify and photograph the item.</li>
+      <li>Seal and register it with an evidence ID and hash.</li>
+      <li>Transfer with signatures recording from, to, purpose and time.</li>
+      <li>Examine only a working copy, never the master.</li>
+      <li>Return or retain lawfully, with a record of the final disposition.</li>
+    </ul>
+  </div>
+
+  <div class="block"><h3>Chronological timeline</h3>
+    <p>No dates are established. The proposed structure is T0 earliest source, T1 reported display, T2 operator response, T3 containment. For each entry the record must carry the original timestamp and timezone, a normalized UTC value, the source ID, confidence and corroboration. The sequence is a research structure, not an asserted incident chronology.</p>
+  </div>
+
+  <div class="block"><h3>Competing technical hypotheses</h3>
+    <table class="dt-table">
+      <tr><th>Hypothesis</th><th>Evidence that would support</th><th>Evidence that would contradict</th><th>Disposition</th></tr>
+      <tr><td>H1 / Misused CMS credentials</td><td>Unusual successful logins aligned with the publish audit</td><td>Verified authorized workflow explaining the content</td><td>Untested; logs unavailable</td></tr>
+      <tr><td>H2 / Exposed remote management</td><td>Relevant inbound sessions, configuration change and device artifacts</td><td>Validated isolation and no viable route at the relevant time</td><td>Untested; network evidence unavailable</td></tr>
+      <tr><td>H3 / Scheduling or operator error</td><td>Approved upload, playlist history and operator confirmation</td><td>Verified unauthorized change outside the approved workflow</td><td>Untested; schedule unavailable</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>Findings and confidence</h3>
+    <p>Verified from this assignment: the topic is named in the brief. Incident facts independently verified: none supplied. Third-party claims: source required. Technical cause, actor and impact: undetermined. None of the hypotheses can currently be accepted or rejected.</p>
+  </div>
+
+  <div class="block"><h3>Rubric alignment</h3>
+    <table class="rub">
+      <tr><th>Assessment criteria</th><th class="r">Marks</th><th class="r">Status</th></tr>
+      <tr><td>Incident research and information gathering</td><td class="marks">15</td><td class="stat s-part">Partly covered</td></tr>
+      <tr><td>Source reliability and evidence evaluation</td><td class="marks">10</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Digital evidence identification</td><td class="marks">20</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Evidence acquisition and preservation planning</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Timeline reconstruction</td><td class="marks">15</td><td class="stat s-part">Partly covered</td></tr>
+      <tr><td>Technical hypothesis analysis</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Final report and presentation</td><td class="marks">10</td><td class="stat s-part">Partly covered</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="act" id="a4">
+  <div class="act-top">
+    <h2><span class="act-no">ACTIVITY 04</span><br>Storage Media Sanitization Based on NIST SP 800-88</h2>
+    <div class="act-w">25% OF ASSESSMENT</div>
+  </div>
+
+  <div class="block"><h3>Purpose and standards basis</h3>
+    <p>Sanitization renders access to target data infeasible for a given level of effort. The method is selected according to data sensitivity, media technology, intended disposition and assurance needs. The current NIST SP 800-88 publication applies at submission, and Rev. 2 supersedes Rev. 1. Device-specific methods, approved implementation guidance and organizational policy must be verified rather than inferred from an edition-independent command.</p>
+  </div>
+
+  <div class="block"><h3>Categories of sanitization</h3>
+    <dl>
+      <dt>CLEAR / logical</dt><dd>Protects against simple, non-invasive recovery through normal interfaces. Appropriate logical overwrite can clear addressable HDD space. Formatting or deleting files alone is not adequate sanitization, and hidden or remapped storage may remain.</dd>
+      <dt>PURGE / higher assurance</dt><dd>Uses suitable standardized device sanitization, cryptographic erase when prerequisites are satisfied, or appropriate physical techniques that make advanced recovery infeasible while potentially retaining use. Device support and scope must be validated.</dd>
+      <dt>DESTROY / unusable media</dt><dd>Physically renders media unusable using an approved destruction process appropriate to the technology and sensitivity. Custody, provider, method and outcome are recorded. A damaged casing alone is not sufficient.</dd>
+    </dl>
+  </div>
+
+  <div class="block"><h3>Media classification and decision matrix</h3>
+    <table class="dt-table">
+      <tr><th>Medium and disposition</th><th>Proposed selection</th><th>Justification</th><th>Constraints</th></tr>
+      <tr><td>HDD / internal reuse, lower-risk data</td><td>Clear using validated overwrite where policy permits</td><td>Addresses user-accessible magnetic storage</td><td>Review remapped sectors and inaccessible areas</td></tr>
+      <tr><td>HDD / external release, sensitive data</td><td>Approved purge or destroy</td><td>Higher assurance than clear</td><td>Degaussing requires suitable magnetic media and equipment, and may prevent reuse</td></tr>
+      <tr><td>SSD / reuse or external release</td><td>Supported sanitize or qualified cryptographic erase; otherwise destroy</td><td>Wear leveling makes host overwrites unreliable for all physical cells</td><td>Verify encryption history, key destruction and controller behavior</td></tr>
+      <tr><td>USB flash / sensitive data, unsupported sanitize</td><td>Approved physical destruction</td><td>Commodity controllers may provide no verifiable purge</td><td>Do not infer flash sanitization from ordinary formatting</td></tr>
+    </table>
+  </div>
+
+  <div class="block"><h3>No sanitization experiment has been performed</h3>
+    <p>This activity is a risk-based study. No media has been sanitized and no result has been validated in this portfolio. Practical implementation and verification remain pending evidence.</p>
+  </div>
+
+  <div class="block"><h3>Rubric alignment</h3>
+    <table class="rub">
+      <tr><th>Assessment criteria</th><th class="r">Marks</th><th class="r">Status</th></tr>
+      <tr><td>Understanding of NIST SP 800-88</td><td class="marks">20</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Comparison of sanitization methods</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Storage media classification</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Method selection and justification</td><td class="marks">15</td><td class="stat s-covered">Covered</td></tr>
+      <tr><td>Practical implementation</td><td class="marks">15</td><td class="stat s-pend">Pending evidence</td></tr>
+      <tr><td>Verification and validation</td><td class="marks">10</td><td class="stat s-pend">Pending evidence</td></tr>
+      <tr><td>Documentation and reporting</td><td class="marks">10</td><td class="stat s-part">Partly covered</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="strip">
+  <div><b>Tools</b> &nbsp;FTK Imager &middot; Autopsy &middot; SHA-256</div>
+  <div><b>Method</b> &nbsp;Acquire &middot; Preserve &middot; Examine &middot; Report</div>
+  <div><span class="tag">NO CLAIMS</span><span class="tag">NO FABRICATED EVIDENCE</span></div>
+</div>
+
+
+<script>
+(function(){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+  function sha256(bytes){
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l=bytes.length, total=l*8, len=Math.ceil((l+9)/64)*64;
+    var m=new Uint8Array(len); m.set(bytes); m[l]=0x80;
+    var dv=new DataView(m.buffer);
+    dv.setUint32(len-8, Math.floor(total/4294967296));
+    dv.setUint32(len-4, total>>>0);
+    var w=new Uint32Array(64);
+    for(var i=0;i<len;i+=64){
+      for(var t=0;t<16;t++) w[t]=dv.getUint32(i+t*4);
+      for(t=16;t<64;t++){
+        var s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
+        var s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
+        w[t]=(w[t-16]+s0+w[t-7]+s1)>>>0;
+      }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(t=0;t<64;t++){
+        var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+        var ch=(e&f)^(~e&g);
+        var t1=(h+S1+ch+K[t]+w[t])>>>0;
+        var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+        var maj=(a&b)^(a&c)^(b&c);
+        var t2=(S0+maj)>>>0;
+        h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+      }
+      H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;
+      H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+    }
+    return H.map(function(x){return ('00000000'+x.toString(16)).slice(-8);}).join('');
+  }
+
+  var fv=document.getElementById('fv'), fo=document.getElementById('fo');
+  if(fv){
+    fv.addEventListener('change',function(){
+      var file=this.files[0]; if(!file) return;
+      fo.textContent='Computing...';
+      var r=new FileReader();
+      r.onload=function(){
+        var bytes=new Uint8Array(r.result);
+        var h=sha256(bytes);
+        fo.innerHTML='<span class="k">file</span> '+file.name+
+          '\n<span class="k">bytes</span> '+file.size+
+          '\n<span class="k">sha-256</span>\n<b>'+h+'</b>'+
+          '\n\n<span class="k">record this digest in your acquisition log and re-verify it after any copy.</span>';
+      };
+      r.readAsArrayBuffer(file);
+    });
+  }
+
+  var ft=document.getElementById('ft');
+  if(ft){
+    ft.addEventListener('input',function(){
+      var v=this.value;
+      if(!v){fo.textContent='Choose a file, or type text, to compute a SHA-256 digest.';return;}
+      var h=sha256(new Uint8Array(new TextEncoder().encode(v)));
+      fo.innerHTML='<span class="k">input</span> text, '+v.length+' characters'+
+        '\n<span class="k">sha-256</span>\n<b>'+h+'</b>';
+    });
+  }
+
+  function g(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+  var co=document.getElementById('co');
+  function build(){
+    var when=g('cWhen')||'[date and time]';
+    var rec=[
+      'CHAIN OF CUSTODY RECORD',
+      '------------------------------',
+      'Evidence ID : '+(g('cEid')||'[not supplied]'),
+      'Description : '+(g('cDesc')||'[not supplied]'),
+      'SHA-256     : '+(g('cHash')||'[not supplied]'),
+      'Released by : '+(g('cFrom')||'[not supplied]'),
+      'Received by : '+(g('cTo')||'[not supplied]'),
+      'Purpose     : '+(g('cPurp')||'[not supplied]'),
+      'Date / time : '+when,
+      '------------------------------',
+      'Seal checked on transfer: [yes / no]',
+      'Signatures: [examiner] / [custodian]'
+    ].join('\n');
+    co.textContent=rec;
+    return rec;
+  }
+  var cg=document.getElementById('cGen'), cc=document.getElementById('cCopy');
+  if(cg) cg.addEventListener('click',build);
+  if(cc) cc.addEventListener('click',function(){
+    var txt=build(), ta=document.createElement('textarea');
+    ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); cc.textContent='Copied';}
+    catch(e){cc.textContent='Select and copy';}
+    document.body.removeChild(ta);
+    setTimeout(function(){cc.textContent='Copy';},1600);
+  });
+
+  var no=document.getElementById('no');
+  function nist(){
+    var media=g('nMedia'), sens=g('nSens'), disp=g('nDisp'), rec='', why='';
+    if(disp==='destroy'){rec='Physical destruction';why='Disposition is destruction, so approved physical destruction is the appropriate path for every media type.';}
+    else if(media==='hdd' && sens==='low' && disp==='reuse'){rec='Clear (validated overwrite)';why='User-addressable magnetic storage with low sensitivity, staying inside the organization.';}
+    else if(media==='hdd'){rec='Purge, or Destroy if reuse is not required';why='Higher sensitivity or external release needs more assurance than clear. Degaussing requires suitable magnetic media and equipment.';}
+    else if(media==='ssd'){rec='Supported device sanitize, or qualified cryptographic erase; otherwise Destroy';why='Wear leveling makes host overwrites unreliable across all physical cells.';}
+    else {rec='Approved physical destruction';why='Commodity flash controllers may offer no verifiable purge.';}
+    no.innerHTML='<span class="k">recommended</span>\n<b>'+rec+'</b>\n\n'+why+
+      '\n\n<span class="k">verify device support, policy and the current NIST SP 800-88 revision before acting. This is guidance, not a result.</span>';
+  }
+  ['nMedia','nSens','nDisp'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.addEventListener('change',nist);
+  });
+  if(no) nist();
+})();
+</script>
+
+</div></body></html>
